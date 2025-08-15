@@ -1,0 +1,12 @@
+Django>=4.2,<5
+gunicorn
+mysqlclient
+celery
+redis
+django-celery-beat
+pandas
+yfinance
+lightgbm
+scikit-learn
+joblib
+ta
