@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <title>Detalhes do Papel - {{ ticker.ticker }}</title>
+</head>
+<body>
+    <h1>{{ ticker.ticker }} - {{ ticker.name }}</h1>
+    <p>Tipo: {{ ticker.get_type_display }}</p>
+    <p>Cadastrado em: {{ ticker.created_at|date:"d/m/Y H:i" }}</p>
+    <p>Último treinamento: {{ ticker.trained_at|default:"Nunca" }}</p>
+
+    <h2>Previsões recentes</h2>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Timeframe</th>
+                <th>Data da Previsão</th>
+                <th>Direção</th>
+                <th>Confiança</th>
+                <th>Preço Alvo</th>
+                <th>Acurácia Modelo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tf, pred in preds.items %}
+            <tr>
+                <td>{{ tf }}</td>
+                {% if pred %}
+                <td>{{ pred.predicted_at|date:"d/m/Y H:i" }}</td>
+                <td>{% if pred.pred_direction == 1 %}↑ Alta{% else %}↓ Baixa{% endif %}</td>
+                <td>{{ pred.pred_prob|floatformat:2 }}</td>
+                <td>{{ pred.price_target|default:"-" }}</td>
+                <td>{{ models.get(tf).accuracy|floatformat:2 }}</td>
+                {% else %}
+                <td colspan="5">Nenhuma previsão disponível</td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p><a href="{% url 'market:index' %}">Voltar para lista</a></p>
+</body>
+</html>

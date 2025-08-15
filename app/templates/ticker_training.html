@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <title>Treinamento em andamento - {{ ticker.ticker }}</title>
+</head>
+<body>
+    <h1>{{ ticker.ticker }} - Treinamento em andamento</h1>
+    <p>O modelo para esse papel ainda está sendo treinado. Por favor, aguarde até o processo ser concluído para poder usar o sistema.</p>
+    <p><a href="{% url 'market:index' %}">Voltar para lista</a></p>
+</body>
+</html>
